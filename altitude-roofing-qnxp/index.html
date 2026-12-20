@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altitude Roofing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontlink" rel="stylesheet" href="">
+<style>
+:root{--ease:cubic-bezier(.2,.8,.2,1);--r:28px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb),system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1320px,100% - 48px);margin-inline:auto}
+.display{font-family:var(--fd),Georgia,serif;font-weight:var(--fdw,400);letter-spacing:var(--fdls,-.02em);line-height:.95}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.accent{color:var(--accent)}
+em.it{font-style:italic;color:var(--accent)}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-2%)}60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}}
+
+/* preloader */
+.loader{position:fixed;inset:0;z-index:100;background:var(--ink);color:var(--bg);display:grid;place-items:center;clip-path:inset(0 0 0 0)}
+.loader-name{font-family:var(--fd);font-size:clamp(34px,6vw,84px);overflow:hidden;display:flex;gap:.02em}
+.loader-name span{display:inline-block;transform:translateY(110%)}
+.loader-count{position:absolute;right:32px;bottom:24px;font-size:13px;letter-spacing:.2em;opacity:.6;font-variant-numeric:tabular-nums}
+.loader-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+
+/* cursor */
+.cur,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:95;border-radius:50%;transform:translate(-50%,-50%)}
+.cur{width:7px;height:7px;background:var(--accent)}
+.cur-ring{width:38px;height:38px;border:1px solid var(--accent);transition:width .35s var(--ease),height .35s var(--ease),background .35s,border-color .35s;display:grid;place-items:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.cur-ring.big{width:92px;height:92px;background:var(--accent);border-color:transparent}
+@media (hover:none){.cur,.cur-ring{display:none}}
+
+/* nav */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:80;width:min(1320px,100% - 32px);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 10px 10px 22px;border-radius:999px;background:color-mix(in oklab,var(--bg) 62%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in oklab,var(--ink) 10%,transparent);transition:transform .6s var(--ease),background .4s}
+.nav.hide{transform:translate(-50%,-140%)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-family:var(--fd);font-size:19px}
+.links{display:flex;gap:6px}
+.links a{position:relative;padding:9px 14px;font-size:14px;border-radius:999px;color:var(--muted);transition:color .3s}
+.links a:hover{color:var(--ink)}
+.links a::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{--h:52px;position:relative;display:inline-flex;align-items:center;gap:12px;height:var(--h);padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;overflow:hidden;isolation:isolate;white-space:nowrap;will-change:transform}
+.btn .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.btn:hover .ic{transform:rotate(-45deg)}
+.btn-a{background:var(--accent);color:var(--accent-ink);padding-right:10px}
+.btn-a .ic{background:var(--accent-ink);color:var(--accent)}
+.btn-a::before{content:"";position:absolute;inset:0;background:var(--accent2);border-radius:inherit;transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1}
+.btn-a:hover::before{transform:none}
+.btn-g{color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);background:rgba(255,255,255,.06)}
+.btn-g:hover{background:#fff;color:#111}
+.btn-o{border:1px solid color-mix(in oklab,var(--ink) 25%,transparent)}
+.btn-o:hover{background:var(--ink);color:var(--bg)}
+.nav .btn{--h:44px;font-size:14px}
+@media (max-width:980px){.links{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:#0b0b0b}
+.hero-media{position:absolute;inset:-8% 0 0;will-change:transform}
+.hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.12) 35%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.82) 100%),radial-gradient(120% 80% at 0% 100%,color-mix(in oklab,var(--accent) 38%,transparent),transparent 60%)}
+.hero-inner{position:relative;padding:160px 0 48px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px)}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ee089;box-shadow:0 0 0 0 rgba(62,224,137,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(62,224,137,0)}100%{box-shadow:0 0 0 0 rgba(62,224,137,0)}}
+.hero h1{font-size:clamp(52px,9.4vw,152px);margin:26px 0 34px;max-width:13ch}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block}
+.rot{position:relative;display:inline-grid;vertical-align:bottom;overflow:hidden;color:var(--accent2)}
+.rot i{grid-area:1/1;font-style:italic;transform:translateY(105%);transition:transform .9s var(--ease)}
+.rot i.on{transform:none}.rot i.out{transform:translateY(-105%)}
+.hero-bottom{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
+.hero-bottom p{font-size:clamp(17px,1.4vw,20px);max-width:46ch;color:rgba(255,255,255,.82)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.hero-meta{position:relative;display:flex;justify-content:space-between;gap:20px;padding:22px 0 26px;border-top:1px solid rgba(255,255,255,.18);font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.7);flex-wrap:wrap}
+.hero-meta b{color:#fff;font-weight:500}
+@media (max-width:860px){.hero-bottom{grid-template-columns:1fr}.ctas{justify-content:flex-start}}
+
+/* marquee */
+.mq{padding:34px 0;border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg)}
+.mq-track{display:flex;width:max-content;gap:0}
+.mq-item{display:flex;align-items:center;gap:38px;padding-right:38px;font-family:var(--fd);font-size:clamp(34px,4.6vw,68px);white-space:nowrap;line-height:1}
+.mq-item svg{width:.5em;height:.5em;color:var(--accent);flex:none}
+.mq-item:nth-child(even){color:transparent;-webkit-text-stroke:1px color-mix(in oklab,var(--ink) 55%,transparent)}
+
+section{position:relative}
+.pad{padding:clamp(90px,13vw,180px) 0}
+
+/* statement */
+.stmt p{font-family:var(--fd);font-size:clamp(32px,4.4vw,66px);line-height:1.08;letter-spacing:-.015em;max-width:22ch}
+.stmt .w{opacity:.14;transition:none}
+.stmt-row{display:grid;grid-template-columns:260px 1fr;gap:40px}
+.stmt aside{display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.badge-round{width:150px;height:150px;position:relative;display:grid;place-items:center}
+.badge-round svg.ring{position:absolute;inset:0;animation:spin 18s linear infinite}
+.badge-round .c{width:62px;height:62px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.stmt-row{grid-template-columns:1fr}}
+
+/* services stack */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:60px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(44px,6.6vw,104px);max-width:12ch}
+.sec-head p{max-width:38ch;color:var(--muted)}
+.stack{display:grid;gap:22px}
+.scard{position:sticky;top:calc(90px + var(--i) * 16px);display:grid;grid-template-columns:1.05fr 1fr;min-height:min(72vh,640px);border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);transform-origin:50% 0;box-shadow:0 -30px 60px -30px rgba(0,0,0,.25)}
+.scard-img{position:relative;overflow:hidden;background:var(--bg2)}
+.scard-img img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover}
+.scard-body{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.scard-num{font-family:var(--fd);font-size:clamp(60px,8vw,120px);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--accent)}
+.scard h3{font-family:var(--fd);font-weight:var(--fdw,400);font-size:clamp(32px,3.6vw,54px);line-height:1;letter-spacing:-.02em;margin-bottom:16px}
+.scard p{color:var(--muted);max-width:44ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);transition:all .35s var(--ease)}
+.tag:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+@media (max-width:860px){.scard{grid-template-columns:1fr;position:relative;top:0}.scard-img{min-height:260px}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(var(--n),1fr);border-top:1px solid var(--line)}
+.stat{padding:42px 28px 10px 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--fd);font-weight:var(--fdw,400);font-size:clamp(56px,7vw,112px);line-height:1;letter-spacing:-.03em}
+.stat b sup{font-size:.4em;color:var(--accent);vertical-align:top;margin-left:4px}
+.stat>span{color:var(--muted);font-size:15px}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat{border-right:0}}
+
+/* feature reveal */
+.feature{height:auto}
+.feat-frame{position:relative;height:100svh;overflow:hidden;clip-path:inset(12% 14% 12% 14% round 40px);will-change:clip-path}
+.feat-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.3)}
+.feat-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,.05) 60%)}
+.feat-q{position:absolute;left:0;right:0;bottom:8vh;z-index:2;color:#fff}
+.feat-q blockquote{font-family:var(--fd);font-size:clamp(34px,5vw,80px);line-height:1.02;letter-spacing:-.02em;max-width:18ch}
+.feat-q cite{display:block;margin-top:18px;font-style:normal;font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+
+/* process */
+.proc{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:24px;position:relative;padding-top:56px}
+.proc-line{position:absolute;top:0;left:0;right:0;height:2px;background:var(--line);overflow:hidden}
+.proc-line i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.step{position:relative}
+.step::before{content:"";position:absolute;top:-63px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.step small{font-size:12px;letter-spacing:.2em;color:var(--accent)}
+.step h4{font-family:var(--fd);font-weight:var(--fdw,400);font-size:clamp(26px,2.4vw,36px);line-height:1.05;margin:12px 0 10px}
+.step p{color:var(--muted);font-size:16px}
+@media (max-width:860px){.proc{grid-template-columns:1fr 1fr;row-gap:70px}}
+@media (max-width:520px){.proc{grid-template-columns:1fr}}
+
+/* reviews */
+.rv{background:var(--bg2);overflow:hidden}
+.rv-row{display:flex;gap:20px;width:max-content;padding:10px 0}
+.rv-card{width:min(420px,80vw);padding:30px;border-radius:24px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.rv-card p{font-size:18px;line-height:1.5}
+.rv-who{display:flex;align-items:center;gap:12px;font-size:14px}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:var(--accent-ink);font-weight:700}
+.sample{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);padding:4px 10px;border-radius:999px;margin-left:auto}
+
+/* areas + faq */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px)}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.areas{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.area{font-family:var(--fd);font-size:clamp(22px,2.2vw,32px);padding:10px 22px;border-radius:999px;border:1px solid var(--line);transition:all .4s var(--ease)}
+.area:hover{background:var(--ink);color:var(--bg);transform:translateY(-3px)}
+.faq-i{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;background:none;border:0;color:inherit;font:inherit;font-size:clamp(19px,1.6vw,23px);text-align:left;cursor:pointer}
+.faq-q .pl{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .5s var(--ease),background .3s}
+.faq-i.open .pl{transform:rotate(45deg);background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.faq-i.open .faq-a{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.faq-a p{padding:0 0 26px;color:var(--muted);max-width:60ch}
+
+/* cta */
+.cta{background:var(--ink);color:var(--bg);overflow:hidden;text-align:center}
+.cta .glow{position:absolute;width:60vw;height:60vw;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in oklab,var(--accent) 55%,transparent),transparent 62%);filter:blur(20px);pointer-events:none;opacity:.75}
+.cta h2{position:relative;font-size:clamp(64px,12vw,200px);line-height:.88}
+.cta p{position:relative;margin:28px auto 46px;max-width:44ch;opacity:.75}
+.call{position:relative;display:inline-grid;place-items:center;width:clamp(170px,16vw,230px);aspect-ratio:1;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:17px;line-height:1.3;text-align:center}
+.call small{display:block;font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+
+/* footer */
+footer{background:var(--ink);color:var(--bg);padding-top:60px;overflow:hidden}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;padding-bottom:50px;border-bottom:1px solid color-mix(in oklab,var(--bg) 18%,transparent);font-size:15px}
+.f-grid h5{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.5;margin-bottom:14px;font-weight:500}
+.f-grid a,.f-grid span{display:block;opacity:.85;margin-bottom:6px}
+.f-word{font-family:var(--fd);font-size:clamp(60px,15vw,260px);line-height:.8;letter-spacing:-.04em;white-space:nowrap;padding:40px 0 0;color:color-mix(in oklab,var(--bg) 92%,transparent);transform:translateY(12%)}
+@media (max-width:760px){.f-grid{grid-template-columns:1fr 1fr}}
+.concept{position:fixed;right:16px;bottom:16px;z-index:85;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px;background:color-mix(in oklab,var(--ink) 85%,transparent);color:var(--bg);backdrop-filter:blur(8px)}
+.mcall{display:none}
+@media (max-width:760px){.concept{display:none}.mcall{display:flex;position:fixed;right:14px;bottom:14px;z-index:86;height:54px;padding:0 22px;border-radius:999px;align-items:center;gap:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;box-shadow:0 12px 30px -10px var(--accent)}}
+.reveal{opacity:0;transform:translateY(40px)}
+html.static .reveal{opacity:1;transform:none}
+html.static .loader{display:none}
+html.static .hero h1 .ln>span,html.static .loader-name span{transform:none}
+html.static .stmt .w{opacity:1}
+html.static .feat-frame{clip-path:none}
+html.shot .hero{min-height:900px}html.shot .feat-q{bottom:80px}html.shot .feat-frame{height:900px}html.shot .scard{position:relative;top:0}
+@media (prefers-reduced-motion:reduce){.grain{animation:none}}
+</style>
+</head>
+<body>
+<script id="data" type="application/json">{"theme": "noir-ember", "theme_overrides": {}, "brand": {"name": "Altitude Roofing", "short": "Altitude Roofing", "initials": "AR", "tagline": "Roofing done like it's our own home.", "city": "Albuquerque, NM", "phone": "(505) 887-7663", "email": "Info@altituderoofingnm.com", "address": "8612 Paseo Alameda NE F, Albuquerque, NM 87113", "hours": "Open 24 hours, Monday through Sunday"}, "hero": {"eyebrow": "Family-owned. Serving all of New Mexico.", "title_lines": ["Roofs Built", "Under", "The Sandias"], "rotating_words": ["Honest", "Lasting", "Local"], "sub": "Altitude Roofing is a family-owned, licensed New Mexico contractor. We inspect honestly, explain your options in plain language, and build roofs that hold up to this high-desert sun.", "image": "https://images.unsplash.com/photo-1679969989197-28ccc4f0384c?auto=format&fit=crop&w=2000&q=80", "image_alt": "Sandia Mountains rising above Albuquerque under open sky", "cta_primary": "Get a free quote", "meta": [{"label": "Based in", "value": "Albuquerque, NM"}, {"label": "Experience", "value": "30+ years combined"}, {"label": "License", "value": "NM #410029"}]}, "marquee": ["Shingle Roofing", "Metal Roofing", "TPO & Flat Roofing", "Roof Repair", "Roof Replacement", "Insurance Claims", "Emergency Roofing"], "statement_label": "About us", "badge_text": "ALBUQUERQUE • ALTITUDE ROOFING • FAMILY-OWNED • LICENSED & BONDED •", "statement": "We are not a national franchise. We are neighbors who live and work in New Mexico. With over thirty years of combined experience, our family-owned crew inspects honestly, explains every option plainly, and recommends what makes sense for your property and your budget.", "services_title": "Built For The Sun", "services_sub": "From shingle homes to commercial flat roofs, every job is done to the standard we would want over our own heads.", "services": [{"title": "Shingle Roofing", "text": "Residential roof replacement and installation, finished clean and built for New Mexico weather. Itemized estimates, no surprises.", "image": "https://images.unsplash.com/photo-1726589004565-bedfba94d3a2?auto=format&fit=crop&w=1400&q=80", "tags": ["Replacement", "Installation", "Residential", "Free estimate"]}, {"title": "Metal Roofing", "text": "Durable commercial metal roofing, installed precisely. A sharp, lasting finish for properties that need to hold up.", "image": "https://images.unsplash.com/photo-1673645652350-6a4c31c1c78f?auto=format&fit=crop&w=1400&q=80", "tags": ["Commercial", "Metal", "Installation", "Replacement"]}, {"title": "TPO & Flat Roofing", "text": "TPO and flat roof systems for commercial buildings across the metro. Seams, drainage and details handled with care.", "image": "https://images.unsplash.com/photo-1659534200279-c34a49dbb7ba?auto=format&fit=crop&w=1400&q=80", "tags": ["TPO", "Flat roofs", "Commercial", "Inspection"]}, {"title": "Repair & Claims", "text": "Fast roof repair and emergency service when weather hits. We also help you through storm damage and insurance claims.", "image": "https://images.unsplash.com/photo-1635424709961-f3a150459ad4?auto=format&fit=crop&w=1400&q=80", "tags": ["Roof repair", "Emergency", "Insurance claims", "Inspection", "Financing"]}], "stats": [{"value": 30, "suffix": "+", "label": "Years combined experience"}, {"value": 112, "suffix": "", "label": "Google reviews"}, {"value": 5, "suffix": ".0", "label": "Google rating"}], "feature": {"image": "https://images.unsplash.com/photo-1605751216159-fc4057eba116?auto=format&fit=crop&w=2000&q=80", "quote": "Roofing done like it is our own home.", "by": "Altitude Roofing, Albuquerque"}, "process_title": "How We Work", "process_sub": "Plain language at every step, from first look to final walk-through.", "process": [{"title": "Free inspection", "text": "We get on the roof, look closely, and tell you exactly what we see."}, {"title": "Itemized estimate", "text": "A clear written price with every line explained. No surprises."}, {"title": "Careful install", "text": "Our crew builds it right, keeps the site clean and protects your property."}, {"title": "Backed by warranty", "text": "We stand behind the work after the crew leaves."}], "reviews_title": "Neighbors Say", "reviews": [{"text": "They walked the roof with me and explained every option without pushing the biggest job. Honest people.", "name": "Maria G."}, {"text": "Showed up on time, kept the yard clean, and the new roof looks fantastic.", "name": "David R."}, {"text": "Helped us through the insurance claim after the hailstorm. Made a stressful week easy.", "name": "Karen T."}, {"text": "Itemized estimate, no surprises, and the final bill matched it. Rare these days.", "name": "Joseph M."}, {"text": "Called about a leak and they were out fast. Fixed right the first time.", "name": "Lisa B."}], "area_title": "Serving New Mexico", "areas": ["Albuquerque", "Rio Rancho", "Santa Fe", "Bernalillo", "Placitas", "Los Lunas", "Edgewood", "Tijeras", "Belen", "Las Cruces"], "faq": [{"q": "Are you licensed and insured?", "a": "Yes. Altitude Roofing is a licensed and bonded New Mexico contractor, license #410029, and fully insured."}, {"q": "Do you offer free estimates?", "a": "Yes. We offer free inspections and itemized estimates so you know exactly what you are paying for."}, {"q": "Can you help with insurance claims?", "a": "Yes. We help with storm damage and roof insurance claims, from documenting the damage to guiding the process."}, {"q": "Do you offer financing?", "a": "Yes, we offer flexible roof financing. Call us at (505) 887-7663 to talk through your options."}], "cta": {"title": "Let's Look Up", "sub": "Call (505) 887-7663 for a free inspection and an honest, itemized estimate."}}</script>
+<div class="grain"></div>
+<div class="cur"></div><div class="cur-ring"></div>
+<div id="app"></div>
+<script>
+(() => {
+const D = JSON.parse(document.getElementById('data').textContent);
+const THEMES = {
+  "midnight-copper":{bg:"#0c0e11",bg2:"#14181d",card:"#161b21",ink:"#f2ede4",muted:"#9ba3ac",accent:"#e2773a",accent2:"#f6b98c","accent-ink":"#140c06",fd:"Instrument Serif",fb:"Inter Tight",fdw:400,dark:1},
+  "ivory-teal":{bg:"#f5f1e9",bg2:"#ebe5d8",card:"#fbf9f4",ink:"#0f1f1e",muted:"#5c6b69",accent:"#0e6863",accent2:"#c9a467","accent-ink":"#f5f1e9",fd:"Fraunces",fb:"Manrope",fdw:400,fdls:"-.03em"},
+  "porcelain-cobalt":{bg:"#f3f5f9",bg2:"#e6ebf3",card:"#ffffff",ink:"#0b1222",muted:"#5a657a",accent:"#2a4bff",accent2:"#86e8c9","accent-ink":"#ffffff",fd:"Bricolage Grotesque",fb:"Inter",fdw:600,fdls:"-.045em"},
+  "obsidian-gold":{bg:"#0a0a0a",bg2:"#121212",card:"#151515",ink:"#f4efe3",muted:"#a39e92",accent:"#c9a86a",accent2:"#ecdcae","accent-ink":"#0a0a0a",fd:"Cormorant Garamond",fb:"Inter Tight",fdw:500,dark:1},
+  "sage-stone":{bg:"#eef0ea",bg2:"#e1e6dc",card:"#f7f8f4",ink:"#18221d",muted:"#5d6a61",accent:"#355f45",accent2:"#d79a68","accent-ink":"#f3f4ee",fd:"Instrument Serif",fb:"DM Sans",fdw:400},
+  "noir-ember":{bg:"#0e0c0b",bg2:"#171412",card:"#1a1715",ink:"#f5eee9",muted:"#a69c95",accent:"#ff5a36",accent2:"#ffb59e","accent-ink":"#140806",fd:"Bricolage Grotesque",fb:"Inter Tight",fdw:600,fdls:"-.045em",dark:1}
+};
+const T = Object.assign({}, THEMES[D.theme] || THEMES["midnight-copper"], D.theme_overrides || {});
+const R = document.documentElement.style;
+for (const k of ["bg","bg2","card","ink","muted","accent","accent2","accent-ink"]) R.setProperty("--"+k, T[k]);
+R.setProperty("--fd", `"${T.fd}"`); R.setProperty("--fb", `"${T.fb}"`); R.setProperty("--fdw", T.fdw); if (T.fdls) R.setProperty("--fdls", T.fdls);
+R.setProperty("--line", `color-mix(in oklab, ${T.ink} 13%, transparent)`);
+const fam = f => f.replace(/ /g,"+") + ":ital,wght@0,300..800;1,300..800";
+const fontUrl = {"Instrument Serif":"Instrument+Serif:ital@0;1","Cormorant Garamond":"Cormorant+Garamond:ital,wght@0,400..700;1,400..700","Fraunces":"Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800","Bricolage Grotesque":"Bricolage+Grotesque:opsz,wght@12..96,300..800"};
+document.getElementById("fontlink").href = `https://fonts.googleapis.com/css2?family=${fontUrl[T.fd]||fam(T.fd)}&family=${fontUrl[T.fb]||T.fb.replace(/ /g,"+")+":wght@300..800"}&display=swap`;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const I = {
+  arrow:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>',
+  phone:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>',
+  plus:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>'
+};
+const B = D.brand, H = D.hero, tel = "tel:" + (B.phone||"").replace(/[^\d+]/g,"");
+document.title = `${B.name} — ${B.tagline || H.eyebrow || ""}`;
+const btnA = (t, href="#contact") => `<a class="btn btn-a mag" href="${href}">${esc(t)}<span class="ic">${I.arrow}</span></a>`;
+const img = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.style.display='none'">`;
+
+let html = `
+<div class="loader"><div class="loader-name">${[...B.name.split(" ").slice(0,3).join(" ")].map(c=>`<span>${c===" "?"&nbsp;":esc(c)}</span>`).join("")}</div><div class="loader-count">000</div><div class="loader-bar"></div></div>
+<nav class="nav"><a class="brand" href="#top"><span class="mark">${esc(B.initials || B.name[0])}</span>${esc(B.short || B.name)}</a>
+ <div class="links"><a href="#services">Services</a><a href="#process">How it works</a><a href="#reviews">Reviews</a><a href="#area">Service area</a><a href="#faq">FAQ</a></div>
+ <a class="btn btn-a mag" href="${tel}">${esc(B.phone)}<span class="ic">${I.phone}</span></a></nav>
+
+<section class="hero" id="top">
+ <div class="hero-media"><img src="${esc(H.image)}" alt="${esc(H.image_alt||B.name)}" fetchpriority="high"></div><div class="hero-shade"></div>
+ <div class="hero-inner wrap">
+  <span class="pill"><span class="dot"></span>${esc(H.eyebrow)}</span>
+  <h1 class="display">${H.title_lines.map((l,i)=>`<span class="ln"><span>${i===H.title_lines.length-1 && H.rotating_words?.length ? esc(l)+' <span class="rot">'+H.rotating_words.map((w,j)=>`<i class="${j?'':'on'}">${esc(w)}</i>`).join("")+'</span>' : esc(l)}</span></span>`).join("")}</h1>
+  <div class="hero-bottom"><p class="reveal-h">${esc(H.sub)}</p>
+   <div class="ctas reveal-h">${btnA(H.cta_primary || "Get a free quote")}<a class="btn btn-g" href="${tel}">${I.phone} ${esc(B.phone)}</a></div></div>
+ </div>
+ <div class="hero-meta wrap reveal-h">${(H.meta||[]).map(m=>`<span>${esc(m.label)} <b>${esc(m.value)}</b></span>`).join("")}<span>Scroll ↓</span></div>
+</section>
+
+<div class="mq"><div class="mq-track">${[0,1].map(()=>(D.marquee||[]).map(m=>`<span class="mq-item">${esc(m)}${I.star}</span>`).join("")).join("")}</div></div>
+
+<section class="stmt pad"><div class="wrap stmt-row">
+ <aside><div class="eyebrow">${esc(D.statement_label || "About us")}</div>
+  <div class="badge-round"><svg class="ring" viewBox="0 0 150 150"><defs><path id="cp" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text font-size="11.5" letter-spacing="3.2" fill="currentColor"><textPath href="#cp">${esc((D.badge_text || B.city + " • " + (B.short||B.name) + " • ").toUpperCase())}</textPath></text></svg><span class="c">${I.arrow}</span></div></aside>
+ <p>${esc(D.statement).split(" ").map(w=>`<span class="w">${w}</span>`).join(" ")}</p></div></section>
+
+<section class="pad" id="services" style="padding-top:0"><div class="wrap">
+ <div class="sec-head"><h2 class="display reveal">${esc(D.services_title || "What we do")}</h2><p class="reveal">${esc(D.services_sub||"")}</p></div>
+ <div class="stack">${D.services.map((s,i)=>`<article class="scard" style="--i:${i}">
+  <div class="scard-img">${img(s.image, s.title)}</div>
+  <div class="scard-body"><div class="scard-num">${String(i+1).padStart(2,"0")}</div>
+   <div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>
+   <div class="tags">${(s.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div></article>`).join("")}</div>
+</div></section>
+${D.stats?.length ? `<section class="wrap" style="padding-bottom:clamp(60px,9vw,120px)"><div class="stats" style="--n:${D.stats.length}">${D.stats.map(s=>`<div class="stat reveal"><b><span class="cnt" data-to="${+s.value}">${+s.value}</span><sup>${esc(s.suffix||"")}</sup></b><span>${esc(s.label)}</span></div>`).join("")}</div></section>` : ""}
+
+${D.feature ? `<section class="feature"><div class="feat-frame">${img(D.feature.image, "")}<div class="feat-q wrap"><blockquote>${esc(D.feature.quote)}</blockquote><cite>${esc(D.feature.by||"")}</cite></div></div></section>` : ""}
+
+<section class="pad" id="process"><div class="wrap">
+ <div class="sec-head"><h2 class="display reveal">${esc(D.process_title || "How it works")}</h2><p class="reveal">${esc(D.process_sub||"")}</p></div>
+ <div class="proc" style="--n:${D.process.length}"><div class="proc-line"><i></i></div>${D.process.map((p,i)=>`<div class="step reveal"><small>STEP ${String(i+1).padStart(2,"0")}</small><h4>${esc(p.title)}</h4><p>${esc(p.text)}</p></div>`).join("")}</div>
+</div></section>
+
+<section class="rv pad" id="reviews"><div class="wrap"><div class="sec-head"><h2 class="display reveal">${esc(D.reviews_title || "Neighbors talk")}</h2><p class="reveal">Placeholders in this concept: your real Google reviews go here.</p></div></div>
+ ${[0,1].map(r=>`<div class="rv-row" data-dir="${r?1:-1}">${[0,1].map(()=>D.reviews.map(v=>`<div class="rv-card"><p>“${esc(v.text)}”</p><div class="rv-who"><span class="av">${esc((v.name||"?")[0])}</span>${esc(v.name)}<span class="sample">Sample review</span></div></div>`).join("")).join("")}</div>`).join("")}
+</section>
+
+<section class="pad" id="area"><div class="wrap split">
+ <div><div class="eyebrow reveal">Service area</div><h2 class="display reveal" style="font-size:clamp(44px,5.6vw,88px);margin-top:20px">${esc(D.area_title || "Proudly local")}</h2>
+  <div class="areas">${(D.areas||[]).map(a=>`<span class="area reveal">${esc(a)}</span>`).join("")}</div></div>
+ <div id="faq"><div class="eyebrow reveal">Questions</div><div style="margin-top:20px">${(D.faq||[]).map(f=>`<div class="faq-i reveal"><button class="faq-q">${esc(f.q)}<span class="pl">${I.plus}</span></button><div class="faq-a"><div><p>${esc(f.a)}</p></div></div></div>`).join("")}</div></div>
+</div></section>
+
+<section class="cta pad" id="contact"><div class="glow"></div><div class="wrap">
+ <div class="eyebrow" style="justify-content:center;color:inherit;opacity:.6">${esc(B.city)}</div>
+ <h2 class="display cta-h" style="margin-top:22px">${esc(D.cta.title)}</h2><p>${esc(D.cta.sub)}</p>
+ <a class="call mag" href="${tel}" data-cur="Call"><span><small>Call now</small>${esc(B.phone)}</span></a>
+</div></section>
+<footer><div class="wrap"><div class="f-grid">
+ <div><a class="brand" href="#top"><span class="mark">${esc(B.initials||B.name[0])}</span>${esc(B.name)}</a><p style="opacity:.6;margin-top:16px;max-width:36ch">${esc(B.tagline||"")}</p></div>
+ <div><h5>Contact</h5><a href="${tel}">${esc(B.phone)}</a>${B.email?`<a href="mailto:${esc(B.email)}">${esc(B.email)}</a>`:""}</div>
+ <div><h5>Visit</h5><span>${esc(B.address || B.city)}</span>${B.hours?`<span>${esc(B.hours)}</span>`:""}</div>
+ <div><h5>Explore</h5><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
+</div><div class="f-word">${esc(B.short || B.name)}</div></div></footer>
+<a class="mcall" href="${tel}">${I.phone} Call now</a>
+<div class="concept">Concept by Gulomjon Development</div>`;
+document.getElementById("app").innerHTML = html;
+document.querySelectorAll(".faq-q").forEach(b => b.onclick = () => b.parentElement.classList.toggle("open"));
+const STATIC = /[?&]static/.test(location.search);
+if (STATIC) document.documentElement.classList.add("static");
+if (/[?&]shot/.test(location.search)) document.documentElement.classList.add("shot");
+
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+(async () => {
+  const fallback = () => { document.documentElement.classList.add("static"); };
+  setTimeout(() => { const l = document.querySelector('.loader'); if (l) { fallback(); l.remove(); } }, 7000);
+  if (STATIC || matchMedia("(prefers-reduced-motion: reduce)").matches) return fallback();
+  try {
+    await loadScript("https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js");
+    await Promise.all(["ScrollTrigger","SplitText"].map(p=>loadScript(`https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/${p}.min.js`)));
+    await loadScript("https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js");
+    await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]);
+  } catch (err) { return fallback(); }
+  try {
+  gsap.registerPlugin(ScrollTrigger);
+  const lenis = new Lenis({lerp:.085, wheelMultiplier:1});
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); lenis.scrollTo(a.getAttribute("href"), {offset:-20, duration:1.6}); }));
+  lenis.stop();
+
+  // preloader
+  const cnt = {v:0}, lc = document.querySelector(".loader-count");
+  const tl = gsap.timeline({defaults:{ease:"expo.out"}});
+  tl.to(".loader-name span",{y:0,duration:1.1,stagger:.035})
+    .to(cnt,{v:100,duration:1.3,ease:"power2.inOut",onUpdate:()=>lc.textContent=String(Math.round(cnt.v)).padStart(3,"0")},0)
+    .to(".loader-bar",{scaleX:1,duration:1.3,ease:"power2.inOut"},0)
+    .to(".loader-name span",{y:"-110%",duration:.7,stagger:.02,ease:"expo.in"},1.45)
+    .to(".loader",{clipPath:"inset(0 0 100% 0)",duration:1.1,ease:"expo.inOut"},1.8)
+    .from(".hero-media img",{scale:1.45,duration:2.4,ease:"expo.out"},1.9)
+    .from(".hero h1 .ln>span",{yPercent:110,rotate:3,duration:1.4,stagger:.09},2.1)
+    .from(".pill",{y:20,opacity:0,duration:1},2.2)
+    .from(".reveal-h",{y:30,opacity:0,duration:1.2,stagger:.1},2.4)
+    .from(".nav",{yPercent:-160,duration:1.2},2.3)
+    .add(()=>{lenis.start();document.querySelector(".loader").remove()});
+
+  // rotating words
+  const rot = [...document.querySelectorAll(".rot i")];
+  if (rot.length > 1) { let k = 0; setInterval(()=>{ rot[k].className="out"; const p=k; setTimeout(()=>rot[p].className="",900); k=(k+1)%rot.length; rot[k].className="on"; }, 2600); }
+
+  // hero parallax
+  gsap.to(".hero-media",{yPercent:18,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  gsap.to(".hero-inner",{yPercent:-12,opacity:.2,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+
+  // nav hide/show
+  let last = 0; const nav = document.querySelector(".nav");
+  lenis.on("scroll", ({scroll}) => { nav.classList.toggle("hide", scroll > last && scroll > 300); last = scroll; });
+
+  // marquee, velocity-reactive
+  const mq = gsap.to(".mq-track",{xPercent:-50,repeat:-1,duration:38,ease:"none"});
+  lenis.on("scroll", ({velocity}) => { gsap.to(mq,{timeScale:1+Math.min(Math.abs(velocity)/6,5)*Math.sign(velocity||1),duration:.3,overwrite:true}); });
+
+  // statement scrub
+  gsap.to(".stmt .w",{opacity:1,stagger:.05,ease:"none",scrollTrigger:{trigger:".stmt p",start:"top 80%",end:"bottom 45%",scrub:true}});
+
+  // generic reveals
+  gsap.utils.toArray(".reveal:not(h2)").forEach(el => gsap.to(el,{opacity:1,y:0,duration:1.2,ease:"expo.out",scrollTrigger:{trigger:el,start:"top 88%"}}));
+  gsap.utils.toArray(".sec-head h2, .cta-h").forEach(h => {
+    const st = new SplitText(h,{type:"lines,words",mask:"lines"});
+    gsap.set(h,{opacity:1,y:0});
+    gsap.from(st.words,{yPercent:110,duration:1.2,stagger:.04,ease:"expo.out",scrollTrigger:{trigger:h,start:"top 85%"}});
+  });
+
+  // stacked service cards
+  const cards = gsap.utils.toArray(".scard");
+  if (innerWidth > 860) cards.forEach((c,i) => {
+    gsap.fromTo(c.querySelector("img"),{yPercent:-8},{yPercent:8,ease:"none",scrollTrigger:{trigger:c,start:"top bottom",end:"bottom top",scrub:true}});
+    if (i < cards.length-1) gsap.to(c,{scale:.9 + i*.012,filter:"brightness(.6)",ease:"none",scrollTrigger:{trigger:cards[i+1],start:"top bottom",end:"top "+(90+(i+1)*16)+"px",scrub:true}});
+  });
+
+  // counters
+  gsap.utils.toArray(".cnt").forEach(n => { const o={v:0}; gsap.to(o,{v:+n.dataset.to,duration:2.2,ease:"power3.out",scrollTrigger:{trigger:n,start:"top 90%"},onUpdate:()=>n.textContent=Math.round(o.v)}); });
+
+  // feature clip reveal
+  if (document.querySelector(".feat-frame")) {
+    gsap.timeline({scrollTrigger:{trigger:".feature",start:"top top",end:"+=120%",scrub:true,pin:true}})
+      .to(".feat-frame",{clipPath:"inset(0% 0% 0% 0% round 0px)",ease:"none"})
+      .to(".feat-frame img",{scale:1,ease:"none"},0)
+      .from(".feat-q blockquote",{y:80,opacity:0,ease:"none"},.3);
+  }
+
+  // process line
+  gsap.to(".proc-line i",{scaleX:1,ease:"none",scrollTrigger:{trigger:".proc",start:"top 75%",end:"bottom 60%",scrub:true}});
+
+  // reviews rows
+  gsap.utils.toArray(".rv-row").forEach(r => { const d=+r.dataset.dir; gsap.fromTo(r,{xPercent:d<0?0:-25},{xPercent:d<0?-25:0,ease:"none",scrollTrigger:{trigger:".rv",start:"top bottom",end:"bottom top",scrub:true}}); });
+
+  // footer word
+  gsap.from(".f-word",{yPercent:60,ease:"none",scrollTrigger:{trigger:"footer",start:"top bottom",end:"bottom bottom",scrub:true}});
+
+  // magnetic buttons
+  document.querySelectorAll(".mag").forEach(b => {
+    b.addEventListener("mousemove", ev => { const r=b.getBoundingClientRect(); gsap.to(b,{x:(ev.clientX-r.left-r.width/2)*.28,y:(ev.clientY-r.top-r.height/2)*.38,duration:.6,ease:"power3.out"}); });
+    b.addEventListener("mouseleave", () => gsap.to(b,{x:0,y:0,duration:.9,ease:"elastic.out(1,.35)"}));
+  });
+
+  // cursor + cta glow
+  const cur=document.querySelector(".cur"), ring=document.querySelector(".cur-ring"), glow=document.querySelector(".cta .glow");
+  const xs=gsap.quickTo(cur,"x",{duration:.08}), ys=gsap.quickTo(cur,"y",{duration:.08}), xr=gsap.quickTo(ring,"x",{duration:.45,ease:"power3"}), yr=gsap.quickTo(ring,"y",{duration:.45,ease:"power3"});
+  addEventListener("mousemove", ev => { xs(ev.clientX); ys(ev.clientY); xr(ev.clientX); yr(ev.clientY);
+    const c = glow.parentElement.getBoundingClientRect(); if (ev.clientY > c.top && ev.clientY < c.bottom) gsap.to(glow,{left:ev.clientX-c.left,top:ev.clientY-c.top,duration:1.2,ease:"power3.out"}); });
+  document.querySelectorAll("a,button,.scard").forEach(a => {
+    a.addEventListener("mouseenter",()=>{ ring.classList.add("big"); ring.textContent = a.dataset.cur || (a.classList.contains("scard") ? "" : ""); });
+    a.addEventListener("mouseleave",()=>{ ring.classList.remove("big"); ring.textContent=""; });
+  });
+  document.querySelectorAll(".scard").forEach(a => { a.addEventListener("mouseenter",()=>ring.classList.remove("big")); });
+  document.fonts.ready.then(()=>ScrollTrigger.refresh());
+  } catch (err) { console.error(err); fallback(); document.querySelector('.loader')?.remove(); }
+})();
+})();
+</script>
+</body>
+</html>
