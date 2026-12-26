@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Demo Clinic — онлайн-запись</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontlink" rel="stylesheet" href="">
+<style>
+:root{--ease:cubic-bezier(.2,.8,.2,1);--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb),system-ui,sans-serif;font-size:16px;line-height:1.55;min-height:100vh}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.fd{font-family:var(--fd),Georgia,serif;font-weight:var(--fdw,400);letter-spacing:var(--fdls,-.02em);line-height:1}
+.mut{color:var(--muted)}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;border:0;font-weight:600;font-size:15px;white-space:nowrap;transition:transform .35s var(--ease),background .3s,box-shadow .3s}
+.btn:active{transform:scale(.97)}
+.btn-a{background:var(--accent);color:var(--accent-ink)}
+.btn-a:hover{box-shadow:0 10px 30px -10px var(--accent)}
+.btn-o{background:transparent;border:1px solid var(--line)}
+.btn-o:hover{background:var(--ink);color:var(--bg)}
+.btn-s{height:38px;padding:0 16px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+input,select,textarea{width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--bg);outline:none;transition:border-color .25s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+label.f{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.fade{animation:fade .5s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* demo bar + nav */
+.demo{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:8px 14px}
+.demo a{text-decoration:underline;font-weight:600}
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in oklab,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.01em}
+.mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-family:var(--fd);font-size:20px}
+.links{display:flex;gap:4px}
+.links a{padding:8px 14px;border-radius:999px;font-size:15px;color:var(--muted);transition:color .25s,background .25s}
+.links a:hover,.links a.on{color:var(--ink);background:var(--bg2)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;font-size:20px}
+@media (max-width:900px){.links{display:none}.links.open{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:70px;background:var(--bg);padding:12px 20px 20px;border-bottom:1px solid var(--line)}.burger{display:block}.nav .btn-a{display:none}}
+
+/* hero variants */
+.hero{position:relative;overflow:hidden}
+.hero h1{font-size:clamp(46px,7.4vw,112px)}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p.lead{font-size:clamp(17px,1.4vw,20px);max-width:44ch;margin:22px 0 30px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;font-size:14px}
+.hero .facts b{display:block;font-size:22px;font-family:var(--fd)}
+.h-full{min-height:min(88vh,820px);display:flex;align-items:flex-end;color:#fff;background:#111}
+.h-full img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 18s ease-out both}
+.h-full::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.15) 40%,rgba(0,0,0,.78))}
+.h-full .wrap{position:relative;z-index:2;padding:120px 0 60px}
+.h-full p.lead{color:rgba(255,255,255,.85)}
+.h-full .btn-o{color:#fff;border-color:rgba(255,255,255,.4)}
+.h-full h1 em{color:var(--accent2)}
+@keyframes zoom{from{transform:scale(1.15)}to{transform:scale(1)}}
+.h-split .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center;padding:70px 0}
+.h-split .ph{position:relative;aspect-ratio:4/5;border-radius:calc(var(--r) * 2);overflow:hidden}
+.h-split .ph img{width:100%;height:100%;object-fit:cover;animation:zoom 14s ease-out both}
+.h-split .ph .badge{position:absolute;left:18px;bottom:18px;background:var(--bg);color:var(--ink);border-radius:18px;padding:14px 18px;font-size:14px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.h-edit .wrap{padding:80px 0 40px;text-align:center}
+.h-edit h1{font-size:clamp(54px,10vw,160px);max-width:12ch;margin:0 auto}
+.h-edit p.lead{margin-inline:auto}
+.h-edit .ctas{justify-content:center}
+.h-edit .strip{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:16px;margin-top:50px}
+.h-edit .strip img{width:100%;height:340px;object-fit:cover;border-radius:var(--r)}
+.h-edit .strip img:nth-child(2){height:420px;margin-top:-40px}
+.h-edit .facts{justify-content:center}
+@media (max-width:860px){.h-split .wrap{grid-template-columns:1fr}.h-edit .strip{grid-template-columns:1fr 1fr}.h-edit .strip img:nth-child(3){display:none}.h-edit .strip img{height:220px}.h-edit .strip img:nth-child(2){height:220px;margin:0}}
+
+section.sec{padding:clamp(60px,9vw,110px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+.sh h2{font-size:clamp(38px,5vw,72px)}
+
+/* services */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:none}
+.svc{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:18px;padding:18px 4px;border-bottom:1px solid var(--line)}
+.svc h4{font-weight:600;font-size:17px}
+.svc .pr{font-family:var(--fd);font-size:24px;white-space:nowrap}
+@media (max-width:600px){.svc{grid-template-columns:1fr auto}.svc .btn{grid-column:1/-1;width:100%}}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.cat{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;color:#fff;background:#222}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.cat:hover img{transform:scale(1.07)}
+.cat div{position:absolute;inset:auto 0 0;padding:22px;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent)}
+.cat h3{font-size:30px}
+
+/* masters */
+.ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.m{overflow:hidden;text-align:left;padding:0;border:1px solid var(--line);background:var(--card);border-radius:var(--r);transition:transform .45s var(--ease),border-color .3s}
+.m:hover{transform:translateY(-5px);border-color:var(--accent)}
+.m .ph{aspect-ratio:1;overflow:hidden;background:var(--bg2)}
+.m .ph img{width:100%;height:100%;object-fit:cover}
+.m .b{padding:16px 18px 18px}
+.m h4{font-family:var(--fd);font-size:26px;font-weight:var(--fdw,400)}
+.m small{color:var(--muted);font-size:14px}
+.stars{color:var(--accent);font-size:13px;letter-spacing:2px}
+
+/* reviews, gallery, contacts */
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.rv .card{padding:24px}
+.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px dashed var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.gal img:nth-child(1){grid-row:span 2;grid-column:span 2;height:100%}
+@media (max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ct .card{padding:30px}
+.ct dl{display:grid;gap:16px;margin-top:20px}
+.ct dt{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ct dd{font-size:19px}
+@media (max-width:760px){.ct{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:40px 0 100px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+
+/* booking */
+.bk{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+.bk .main{padding:clamp(20px,3vw,34px);min-width:0}
+.bk .sum{padding:24px;position:sticky;top:90px;display:grid;gap:14px}
+.steps{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap}
+.steps span{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.steps i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;border:1px solid var(--line)}
+.steps span.on{color:var(--ink)}.steps span.on i,.steps span.done i{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 16px;border:1px solid var(--line);border-radius:16px;background:none;text-align:left;margin-bottom:8px;transition:border-color .25s,transform .3s var(--ease)}
+.row:hover{border-color:var(--accent);transform:translateX(3px)}
+.row.sel{border-color:var(--accent);background:color-mix(in oklab,var(--accent) 12%,transparent)}
+.row small{display:block;color:var(--muted);font-size:13px}
+.mpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.mpick button{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:none;text-align:left;padding:0;transition:border-color .25s}
+.mpick button.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.mpick img,.mpick .any{width:100%;aspect-ratio:1;object-fit:cover;background:var(--bg2);display:grid;place-items:center;font-size:40px;color:var(--accent)}
+.mpick div{padding:10px 12px;font-size:14px}.mpick small{display:block;color:var(--muted);font-size:12px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:18px}
+.day{flex:none;width:62px;padding:10px 0;border:1px solid var(--line);border-radius:14px;background:none;text-align:center;line-height:1.2}
+.day small{display:block;font-size:11px;text-transform:uppercase;color:var(--muted)}
+.day b{font-size:20px}
+.day.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.day.sel small{color:inherit}
+.day:disabled{opacity:.3}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.times button{height:44px;border:1px solid var(--line);border-radius:12px;background:none;font-variant-numeric:tabular-nums}
+.times button.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.times button:hover:not(.sel){border-color:var(--accent)}
+.li{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.li span{color:var(--muted)}.li b{text-align:right;font-weight:500}
+.tot{display:flex;justify-content:space-between;align-items:baseline}.tot b{font-family:var(--fd);font-size:30px}
+.ok{text-align:center;padding:30px 10px}
+.ok .ck{width:84px;height:84px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;margin:0 auto 20px;animation:pop .6s var(--ease)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:900px){.bk{grid-template-columns:1fr}.bk .sum{position:static}}
+
+/* admin */
+.adm{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 36px)}
+.side{background:var(--bg2);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow:auto}
+.side a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;color:var(--muted);font-size:15px}
+.side a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.side a .n{margin-left:auto;background:var(--accent);color:var(--accent-ink);border-radius:999px;font-size:11px;padding:2px 8px;font-weight:700}
+.amain{padding:26px clamp(16px,3vw,36px) 80px;min-width:0}
+.atop{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.atop h2{font-size:clamp(30px,3.4vw,44px)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.kpi{padding:18px 20px}.kpi small{color:var(--muted);font-size:13px}.kpi b{display:block;font-family:var(--fd);font-size:30px;margin-top:4px}
+@media (max-width:900px){.adm{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:10px}.side a{white-space:nowrap}.side .sb-h{display:none}.kpis{grid-template-columns:1fr 1fr}}
+.grid-cal{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.cal{display:grid;min-width:640px;position:relative}
+.cal .hd{position:sticky;top:0;z-index:2;background:var(--card);padding:12px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.cal .hd img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.cal .tm{font-size:12px;color:var(--muted);padding:4px 8px;border-right:1px solid var(--line);height:44px;font-variant-numeric:tabular-nums}
+.cal .cell{height:44px;border-bottom:1px dashed color-mix(in oklab,var(--line) 70%,transparent);border-right:1px solid var(--line);cursor:pointer;transition:background .2s}
+.cal .cell:hover{background:color-mix(in oklab,var(--accent) 8%,transparent)}
+.ev{position:absolute;border-radius:10px;padding:6px 8px;font-size:12px;line-height:1.3;overflow:hidden;cursor:pointer;background:color-mix(in oklab,var(--accent) 22%,var(--card));border-left:3px solid var(--accent);transition:transform .2s}
+.ev:hover{transform:scale(1.02);z-index:3}
+.ev b{display:block;font-size:13px}
+.ev.s-done{background:color-mix(in oklab,#2fa86b 20%,var(--card));border-color:#2fa86b}
+.ev.s-new{background:color-mix(in oklab,#e8a33d 25%,var(--card));border-color:#e8a33d}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:hover td{background:color-mix(in oklab,var(--ink) 3%,transparent)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.st{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;font-weight:600}
+.st-new{background:#e8a33d22;color:#c07d12}.st-confirmed{background:color-mix(in oklab,var(--accent) 18%,transparent);color:var(--accent)}.st-done{background:#2fa86b22;color:#2a9460}.st-cancelled{background:#e5484d1f;color:#d1393e}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:140px 1fr 90px;gap:12px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:999px;background:var(--accent);transform-origin:left;animation:grow .9s var(--ease) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.week{display:flex;align-items:flex-end;gap:10px;height:180px;padding:10px 0}
+.week div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--muted);height:100%;justify-content:flex-end}
+.week i{width:100%;max-width:46px;border-radius:10px 10px 4px 4px;background:var(--accent);animation:grow2 .9s var(--ease) both;transform-origin:bottom}
+@keyframes grow2{from{transform:scaleY(0)}}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;animation:fade .25s}
+.modal .card{width:min(520px,100%);max-height:90vh;overflow:auto;padding:26px;background:var(--bg)}
+.modal h3{font-size:28px;margin-bottom:16px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fgrid .full{grid-column:1/-1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:120;background:var(--ink);color:var(--bg);padding:13px 20px;border-radius:14px;font-size:14px;box-shadow:0 20px 40px -15px rgba(0,0,0,.5);animation:fade .35s}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<script id="data" type="application/json">{"slug": "demo-clinic-kyf5", "theme": "sage-stone", "layout": "split", "brand": {"name": "Demo Clinic", "short": "Demo Clinic", "initials": "D", "phone": "+998 90 000 00 00", "instagram": "", "district": "Мирабадский район", "address": "Мирабадский район, ул. Шота Руставели"}, "hours": {"open": "10:00", "close": "21:00"}, "hero": {"eyebrow": "Медицинский центр · Мирабадский район", "title_lines": ["Врачи,", "которым", "доверяют"], "sub": "Приём врачей, анализы и диагностика в одном месте. Запишитесь онлайн к нужному врачу без звонков и очередей."}, "facts": [{"v": "4,9", "l": "рейтинг на Яндексе"}, {"v": "210", "l": "оценок пациентов"}, {"v": "24/7", "l": "онлайн-запись"}], "photos": {"hero": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1600&q=80", "gallery": ["https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1600&q=80", "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1600&q=80", "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=1600&q=80", "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1600&q=80", "https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=1600&q=80", "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1600&q=80"]}, "services": [{"id": "s1", "cat": "Приём врачей", "name": "Приём терапевта", "price": 150000, "min": 30}, {"id": "s2", "cat": "Приём врачей", "name": "Приём кардиолога", "price": 200000, "min": 30}, {"id": "s3", "cat": "Приём врачей", "name": "Приём гинеколога", "price": 200000, "min": 30}, {"id": "s4", "cat": "Приём врачей", "name": "Приём педиатра", "price": 150000, "min": 30}, {"id": "s5", "cat": "Диагностика", "name": "УЗИ брюшной полости", "price": 180000, "min": 30}, {"id": "s6", "cat": "Диагностика", "name": "ЭКГ с расшифровкой", "price": 80000, "min": 20}, {"id": "s7", "cat": "Анализы", "name": "Общий анализ крови", "price": 50000, "min": 10}, {"id": "s8", "cat": "Анализы", "name": "Check-up базовый", "price": 900000, "min": 60}, {"id": "s9", "cat": "Программы", "name": "Check-up расширенный", "price": 2500000, "min": 120}], "masters": [{"id": "m0", "name": "Камила", "role": "Главный врач, терапевт", "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1600&q=80", "services": null}, {"id": "m1", "name": "Жасур", "role": "Кардиолог", "photo": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1600&q=80", "services": null}, {"id": "m2", "name": "Лола", "role": "Гинеколог", "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1600&q=80", "services": null}, {"id": "m3", "name": "Тимур", "role": "Педиатр", "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1600&q=80", "services": null}], "reviews": [{"text": "Записалась онлайн за минуту ночью, утром пришло подтверждение. Очень удобно.", "name": "Малика"}, {"text": "Врач очень внимательный, атмосфера отличная. Теперь только сюда.", "name": "Ахмад"}, {"text": "Удобно, что видно свободное время и цены прямо на сайте.", "name": "Сабина"}]}</script>
+<div id="app"></div>
+<script>
+(() => {
+const D = JSON.parse(document.getElementById("data").textContent);
+const THEMES = {
+  "midnight-copper":{bg:"#0c0e11",bg2:"#14181d",card:"#161b21",ink:"#f2ede4",muted:"#9ba3ac",accent:"#e2773a",accent2:"#f6b98c","accent-ink":"#140c06",fd:"Instrument Serif",fb:"Inter Tight",fdw:400},
+  "ivory-teal":{bg:"#f5f1e9",bg2:"#ebe5d8",card:"#fbf9f4",ink:"#0f1f1e",muted:"#5c6b69",accent:"#0e6863",accent2:"#c9a467","accent-ink":"#f5f1e9",fd:"Fraunces",fb:"Manrope",fdw:400,fdls:"-.03em"},
+  "porcelain-cobalt":{bg:"#f3f5f9",bg2:"#e6ebf3",card:"#ffffff",ink:"#0b1222",muted:"#5a657a",accent:"#2a4bff",accent2:"#86e8c9","accent-ink":"#ffffff",fd:"Bricolage Grotesque",fb:"Inter",fdw:600,fdls:"-.045em"},
+  "obsidian-gold":{bg:"#0a0a0a",bg2:"#121212",card:"#151515",ink:"#f4efe3",muted:"#a39e92",accent:"#c9a86a",accent2:"#ecdcae","accent-ink":"#0a0a0a",fd:"Cormorant Garamond",fb:"Inter Tight",fdw:500},
+  "sage-stone":{bg:"#eef0ea",bg2:"#e1e6dc",card:"#f7f8f4",ink:"#18221d",muted:"#5d6a61",accent:"#355f45",accent2:"#d79a68","accent-ink":"#f3f4ee",fd:"Instrument Serif",fb:"DM Sans",fdw:400},
+  "noir-ember":{bg:"#0e0c0b",bg2:"#171412",card:"#1a1715",ink:"#f5eee9",muted:"#a69c95",accent:"#ff5a36",accent2:"#ffb59e","accent-ink":"#140806",fd:"Bricolage Grotesque",fb:"Inter Tight",fdw:600,fdls:"-.045em"},
+  "blush-plum":{bg:"#fbf3f1",bg2:"#f3e4e1",card:"#fffaf9",ink:"#2a1420",muted:"#7c6470",accent:"#9c2f5c",accent2:"#e7a5b8","accent-ink":"#fff6f8",fd:"Playfair Display",fb:"Manrope",fdw:500,fdls:"-.02em"},
+  "mocha-cream":{bg:"#f4ede4",bg2:"#e9dfd2",card:"#fbf7f1",ink:"#2b1f17",muted:"#7a6a5c",accent:"#8a5a3b",accent2:"#d9b48f","accent-ink":"#fbf7f1",fd:"Cormorant Garamond",fb:"Inter",fdw:600}
+};
+const T = Object.assign({}, THEMES[D.theme] || THEMES["obsidian-gold"]);
+const RS = document.documentElement.style;
+for (const k of ["bg","bg2","card","ink","muted","accent","accent2","accent-ink"]) RS.setProperty("--"+k, T[k]);
+RS.setProperty("--fd", `"${T.fd}"`); RS.setProperty("--fb", `"${T.fb}"`); RS.setProperty("--fdw", T.fdw); if (T.fdls) RS.setProperty("--fdls", T.fdls);
+RS.setProperty("--line", `color-mix(in oklab, ${T.ink} 12%, transparent)`);
+const FU = {"Instrument Serif":"Instrument+Serif:ital@0;1","Cormorant Garamond":"Cormorant+Garamond:ital,wght@0,400..700;1,400..700","Fraunces":"Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800","Bricolage Grotesque":"Bricolage+Grotesque:opsz,wght@12..96,300..800","Playfair Display":"Playfair+Display:ital,wght@0,400..800;1,400..800"};
+document.getElementById("fontlink").href = `https://fonts.googleapis.com/css2?family=${FU[T.fd]||T.fd.replace(/ /g,"+")}&family=${T.fb.replace(/ /g,"+")}:wght@300..800&display=swap`;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => +n === 0 ? "бесплатно" : Number(n).toLocaleString("ru-RU").replace(/ |,/g," ") + " сум";
+const B = D.brand, $ = s => document.querySelector(s), app = $("#app");
+const pad = n => String(n).padStart(2,"0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const today = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const WD = ["вс","пн","вт","ср","чт","пт","сб"], MON = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const human = s => { const d = new Date(s+"T00:00"); return `${d.getDate()} ${MON[d.getMonth()]}, ${WD[d.getDay()]}`; };
+const toMin = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+const toT = m => `${Math.floor(m/60)}:${pad(m%60)}`;
+const uid = () => Math.random().toString(36).slice(2,9);
+const STATUS = {new:"Новая", confirmed:"Подтверждена", done:"Пришёл", cancelled:"Отменена"};
+
+// ---------- store (everything lives in this browser) ----------
+const KEY = "demo:" + D.slug;
+function seed() {
+  const S = {services: D.services.map(s => ({...s})), masters: D.masters.map(m => ({...m})), bookings: [],
+             settings: {open: D.hours?.open || "10:00", close: D.hours?.close || "21:00", name: B.name, phone: B.phone, address: B.address || B.district || ""}, mine: [], seenAdmin: 0};
+  const names = ["Малика","Нодира","Ахмад","Сабина","Дилшод","Зарина","Фарход","Камила","Шахзод","Лола","Ирода","Отабек","Мадина","Санжар","Гульнора","Тимур","Севинч","Азиза"];
+  let r = 7; const rnd = n => { r = (r * 9301 + 49297) % 233280; return Math.floor(r / 233280 * n); };
+  for (let dd = -10; dd <= 5; dd++) {
+    const day = addDays(today(), dd), dstr = iso(day);
+    S.masters.forEach(m => {
+      let t = toMin(S.settings.open) + rnd(3) * 30;
+      const n = dd < 0 ? 3 + rnd(3) : dd === 0 ? 3 + rnd(2) : 1 + rnd(3);
+      for (let k = 0; k < n; k++) {
+        const svs = S.services.filter(s => !m.services || m.services.includes(s.id)); if (!svs.length) break;
+        const s = svs[rnd(svs.length)];
+        if (t + s.min > toMin(S.settings.close)) break;
+        const nm = names[rnd(names.length)];
+        S.bookings.push({id: uid(), svc: s.id, master: m.id, date: dstr, time: toT(t), name: nm,
+          phone: "+998 9" + rnd(10) + " " + (100 + rnd(899)) + " " + (10 + rnd(89)) + " " + (10 + rnd(89)),
+          status: dd < 0 ? (rnd(10) < 1 ? "cancelled" : "done") : (rnd(10) < 7 ? "confirmed" : "new"), source: rnd(3) ? "site" : "admin", created: Date.now()});
+        t += s.min + rnd(3) * 30;
+      }
+    });
+  }
+  return S;
+}
+let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+if (!S || !S.bookings) S = seed();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+save();
+const svc = id => S.services.find(s => s.id === id) || {name:"—", price:0, min:30};
+const mst = id => S.masters.find(m => m.id === id) || {name:"—", role:"", photo:""};
+const live = () => S.bookings.filter(b => b.status !== "cancelled");
+function free(masterId, dstr, len) {
+  const out = [], open = toMin(S.settings.open), close = toMin(S.settings.close);
+  const busy = live().filter(b => b.master === masterId && b.date === dstr).map(b => [toMin(b.time), toMin(b.time) + svc(b.svc).min]);
+  const now = new Date(), isToday = dstr === iso(today()), nowMin = now.getHours()*60 + now.getMinutes();
+  for (let t = open; t + len <= close; t += 30) {
+    if (isToday && t <= nowMin + 30) continue;
+    if (!busy.some(([a,b]) => t < b && t + len > a)) out.push(toT(t));
+  }
+  return out;
+}
+function toast(t) { const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 3200); }
+
+// ---------- public site ----------
+const P = D.photos || {}, G = P.gallery || [];
+function nav(route) {
+  const L = [["#/","Главная"],["#/services","Услуги и цены"],["#/masters","Врачи"],["#/my","Мои записи"]];
+  return `<div class="demo">Демо-сайт для «${esc(B.name)}» · работает по-настоящему: запишитесь и откройте <a href="#/admin">админку</a></div>
+  <nav class="nav"><div class="wrap"><a class="brand" href="#/"><span class="mark">${esc(B.initials)}</span>${esc(B.short)}</a>
+   <div class="links" id="links">${L.map(([h,t])=>`<a href="${h}" class="${route===h?"on":""}">${t}</a>`).join("")}<a href="#/admin">Админка</a></div>
+   <div style="display:flex;gap:10px"><a class="btn btn-a btn-s" href="#/book">Записаться</a><button class="burger" onclick="document.getElementById('links').classList.toggle('open')">☰</button></div></div></nav>`;
+}
+function hero() {
+  const h = D.hero, title = h.title_lines.map((l,i) => i === h.title_lines.length - 1 ? `<em>${esc(l)}</em>` : esc(l)).join("<br>");
+  const facts = `<div class="facts">${(D.facts||[]).map(f=>`<div><b>${esc(f.v)}</b><span class="mut">${esc(f.l)}</span></div>`).join("")}</div>`;
+  const ctas = `<div class="ctas"><a class="btn btn-a" href="#/book">Записаться онлайн →</a><a class="btn btn-o" href="#/services">Цены</a></div>`;
+  if (D.layout === "split") return `<header class="hero h-split"><div class="wrap fade"><div><span class="eyebrow">${esc(h.eyebrow)}</span><h1 class="fd" style="margin-top:18px">${title}</h1><p class="lead mut">${esc(h.sub)}</p>${ctas}${facts}</div>
+     <div class="ph"><img src="${esc(P.hero)}" alt=""><div class="badge"><b>Свободно сегодня</b><br><span class="mut">${firstFree() || "запись на завтра"}</span></div></div></div></header>`;
+  if (D.layout === "editorial") return `<header class="hero h-edit"><div class="wrap fade"><span class="eyebrow">${esc(h.eyebrow)}</span><h1 class="fd" style="margin-top:18px">${title}</h1><p class="lead mut">${esc(h.sub)}</p>${ctas}${facts}
+     <div class="strip">${[G[0]||P.hero, P.hero, G[1]||P.hero].map(u=>`<img src="${esc(u)}" alt="">`).join("")}</div></div></header>`;
+  return `<header class="hero h-full"><img class="bg" src="${esc(P.hero)}" alt=""><div class="wrap fade"><span class="eyebrow" style="color:rgba(255,255,255,.75)">${esc(h.eyebrow)}</span><h1 class="fd" style="margin-top:18px">${title}</h1><p class="lead">${esc(h.sub)}</p>${ctas}</div></header>`;
+}
+function firstFree() {
+  for (const m of S.masters) { const f = free(m.id, iso(today()), 60); if (f.length) return `${f[0]} · ${m.name}`; }
+  return "";
+}
+const cats = () => [...new Set(S.services.map(s => s.cat))];
+function svcRow(s) { return `<div class="svc"><div><h4>${esc(s.name)}</h4><small class="mut">${s.min} мин</small></div><div class="pr">${fmt(s.price)}</div><a class="btn btn-o btn-s" href="#/book?s=${s.id}">Записаться</a></div>`; }
+function masterCard(m) { return `<a class="m" href="#/book?m=${m.id}"><div class="ph"><img src="${esc(m.photo)}" alt="" loading="lazy"></div><div class="b"><div class="stars">★★★★★</div><h4>${esc(m.name)}</h4><small>${esc(m.role)}</small></div></a>`; }
+function home() {
+  const cs = cats();
+  return `${hero()}
+  <section class="sec"><div class="wrap"><div class="sh"><h2 class="fd">Услуги</h2><a class="btn btn-o btn-s" href="#/services">Все цены →</a></div>
+   <div class="cats">${cs.slice(0,4).map((c,i)=>`<a class="cat" href="#/services?c=${encodeURIComponent(c)}"><img src="${esc(G[i+2] || G[i] || P.hero)}" alt="" loading="lazy"><div><h3 class="fd">${esc(c)}</h3><span>от ${fmt(Math.min(...S.services.filter(s=>s.cat===c).map(s=>+s.price).filter(x=>x>0).concat([1e12])))}</span></div></a>`).join("")}</div></div></section>
+  <section class="sec" style="background:var(--bg2)"><div class="wrap"><div class="sh"><h2 class="fd">Врачи</h2><span class="tag">Демо: здесь будут ваши врачи</span></div>
+   <div class="ms">${S.masters.map(masterCard).join("")}</div></div></section>
+  ${G.length > 3 ? `<section class="sec"><div class="wrap"><div class="sh"><h2 class="fd">Атмосфера</h2></div><div class="gal">${G.slice(0,5).map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div></div></section>` : ""}
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="fd">Отзывы</h2><span class="tag">Примеры: здесь будут ваши отзывы с Яндекс и 2ГИС</span></div>
+   <div class="rv">${(D.reviews||[]).map(r=>`<div class="card"><div class="stars">★★★★★</div><p style="margin:12px 0 18px">«${esc(r.text)}»</p><b>${esc(r.name)}</b></div>`).join("")}</div></div></section>
+  ${contacts()}`;
+}
+function contacts() {
+  const q = encodeURIComponent(`${B.name} Ташкент`);
+  return `<section class="sec" style="background:var(--bg2)"><div class="wrap ct">
+   <div class="card"><span class="eyebrow">Контакты</span><h2 class="fd" style="font-size:44px;margin-top:10px">Ждём вас</h2><dl>
+    <div><dt>Адрес</dt><dd>${esc(S.settings.address || "Ташкент")}</dd></div>
+    <div><dt>Часы работы</dt><dd>Ежедневно ${esc(S.settings.open)}–${esc(S.settings.close)}</dd></div>
+    <div><dt>Телефон</dt><dd><a href="tel:${esc(S.settings.phone.replace(/[^\d+]/g,""))}">${esc(S.settings.phone)}</a></dd></div>
+    ${B.instagram ? `<div><dt>Instagram</dt><dd>${esc(B.instagram)}</dd></div>` : ""}</dl></div>
+   <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px"><div><span class="eyebrow">Онлайн-запись 24/7</span><h3 class="fd" style="font-size:34px;margin-top:10px">Свободное время — прямо сейчас</h3><p class="mut" style="margin-top:10px">Выберите услугу и врача, запись подтверждается сразу.</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-a" href="#/book">Записаться</a><a class="btn btn-o" target="_blank" rel="noopener" href="https://yandex.uz/maps/?text=${q}">Открыть на карте</a></div></div></div></section>`;
+}
+function services(params) {
+  const cs = cats(), cur = params.get("c") || "Все";
+  const list = cur === "Все" ? S.services : S.services.filter(s => s.cat === cur);
+  return `<section class="sec fade"><div class="wrap"><div class="sh"><h2 class="fd">Услуги и цены</h2><span class="mut">Цены в демо примерные — на сайте будут ваши</span></div>
+   <div class="tabs">${["Все", ...cs].map(c=>`<a class="chip ${c===cur?"on":""}" href="#/services${c==="Все"?"":"?c="+encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</div>
+   ${cur === "Все" ? cs.map(c => `<h3 class="fd" style="font-size:30px;margin:34px 0 6px">${esc(c)}</h3>` + S.services.filter(s=>s.cat===c).map(svcRow).join("")).join("") : list.map(svcRow).join("")}</div></section>`;
+}
+function masters() {
+  return `<section class="sec fade"><div class="wrap"><div class="sh"><h2 class="fd">Наши врачи</h2><span class="tag">Демо: здесь будут ваши врачи</span></div><div class="ms">${S.masters.map(m => {
+    const f = free(m.id, iso(today()), 60);
+    return masterCard(m).replace("</small></div>", `</small><div style="margin-top:10px;font-size:13px" class="mut">${f.length ? "Сегодня свободно с " + f[0] : "Сегодня занят — запись на завтра"}</div></div>`);
+  }).join("")}</div></div></section>`;
+}
+
+// booking wizard
+const W = {step:0, s:null, m:null, d:null, t:null};
+function book(params) {
+  if (params.get("s") && W.s == null) { W.s = params.get("s"); W.step = 1; }
+  if (params.get("m") && W.m == null) { W.m = params.get("m"); }
+  const s = W.s && svc(W.s), canM = S.masters.filter(m => !s || !m.services || m.services.includes(s.id));
+  const steps = ["Услуга","Врач","Время","Контакты"].map((n,i)=>`<span class="${i===W.step?"on":""} ${i<W.step?"done":""}"><i>${i<W.step?"✓":i+1}</i>${n}</span>`).join("");
+  let body = "";
+  if (W.step === 0) {
+    body = `<h3 class="fd" style="font-size:32px;margin-bottom:16px">Выберите услугу</h3>` + cats().map(c => `<div class="eyebrow" style="margin:18px 0 8px">${esc(c)}</div>` +
+      S.services.filter(x => x.cat === c && (!W.m || !mst(W.m).services || mst(W.m).services.includes(x.id))).map(x => `<button class="row ${W.s===x.id?"sel":""}" data-s="${x.id}"><span>${esc(x.name)}<small>${x.min} мин</small></span><b>${fmt(x.price)}</b></button>`).join("")).join("");
+  } else if (W.step === 1) {
+    body = `<h3 class="fd" style="font-size:32px;margin-bottom:16px">Выберите врача</h3><div class="mpick"><button data-m="any" class="${W.m==="any"?"sel":""}"><span class="any">★</span><div>Любой врач<small>ближайшее время</small></div></button>` +
+      canM.map(m => `<button data-m="${m.id}" class="${W.m===m.id?"sel":""}"><img src="${esc(m.photo)}" alt=""><div>${esc(m.name)}<small>${esc(m.role)}</small></div></button>`).join("") + `</div>`;
+  } else if (W.step === 2) {
+    const days = [...Array(14)].map((_,i) => addDays(today(), i));
+    if (!W.d) W.d = iso(days[0]);
+    const ids = W.m === "any" ? canM.map(m => m.id) : [W.m];
+    const slots = [...new Set(ids.flatMap(id => free(id, W.d, s.min)))].sort((a,b) => toMin(a) - toMin(b));
+    body = `<h3 class="fd" style="font-size:32px;margin-bottom:16px">Дата и время</h3><div class="days">${days.map((d,i)=>`<button class="day ${W.d===iso(d)?"sel":""}" data-d="${iso(d)}"><small>${i===0?"сег":i===1?"завт":WD[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join("")}</div>
+      ${slots.length ? `<div class="times">${slots.map(t=>`<button data-t="${t}" class="${W.t===t?"sel":""}">${t}</button>`).join("")}</div>` : `<div class="empty">На этот день всё занято — выберите другой</div>`}`;
+  } else if (W.step === 3) {
+    body = `<h3 class="fd" style="font-size:32px;margin-bottom:16px">Ваши контакты</h3><div style="display:grid;gap:12px;max-width:420px">
+      <label class="f">Имя<input id="bn" autocomplete="name" placeholder="Как к вам обращаться"></label>
+      <label class="f">Телефон<input id="bp" inputmode="tel" value="+998 " autocomplete="tel"></label>
+      <label class="f">Комментарий<textarea id="bc" rows="3" placeholder="Пожелания (необязательно)"></textarea></label></div>`;
+  } else {
+    const b = S.bookings.find(x => x.id === W.done);
+    body = `<div class="ok"><div class="ck"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3 class="fd" style="font-size:38px">Вы записаны, ${esc(b.name)}!</h3><p class="mut" style="margin:12px auto 0;max-width:44ch">${human(b.date)} в ${b.time} · ${esc(svc(b.svc).name)} · врач ${esc(mst(b.master).name)}</p>
+      <p style="margin-top:22px"><span class="tag">Демо: запись сохранилась и уже видна в админке</span></p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap"><a class="btn btn-a" href="#/admin">Открыть админку →</a><a class="btn btn-o" href="#/my">Мои записи</a></div></div>`;
+  }
+  const m = W.m === "any" ? {name:"Любой врач"} : W.m ? mst(W.m) : null;
+  const okNext = [W.s, W.m, W.t, true][W.step];
+  const sum = W.step < 4 ? `<aside class="card sum"><span class="eyebrow">Ваша запись</span>
+    <div class="li"><span>Услуга</span><b>${s ? esc(s.name) : "—"}</b></div><div class="li"><span>Врач</span><b>${m ? esc(m.name) : "—"}</b></div>
+    <div class="li"><span>Когда</span><b>${W.d && W.step >= 2 ? human(W.d) + (W.t ? ", " + W.t : "") : "—"}</b></div><div class="li"><span>Длительность</span><b>${s ? s.min + " мин" : "—"}</b></div>
+    <div class="tot"><span class="mut">Итого</span><b>${s ? fmt(s.price) : "—"}</b></div>
+    <button class="btn btn-a" id="next" ${okNext ? "" : "disabled"}>${W.step < 3 ? "Далее →" : "Записаться"}</button>
+    ${W.step ? `<button class="btn btn-o btn-s" id="back">← Назад</button>` : ""}</aside>` : "";
+  return `<section class="sec fade" style="padding-top:40px"><div class="wrap"><div class="steps">${steps}</div><div class="bk" style="${W.step===4?"grid-template-columns:1fr":""}"><div class="card main">${body}</div>${sum}</div></div></section>`;
+}
+function bookClick(e) {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.s) { W.s = b.dataset.s; W.t = null; if (W.m && W.m !== "any" && mst(W.m).services && !mst(W.m).services.includes(W.s)) W.m = null; W.step = W.m ? 2 : 1; }
+  else if (b.dataset.m) { W.m = b.dataset.m; W.t = null; W.step = 2; }
+  else if (b.dataset.d) { W.d = b.dataset.d; W.t = null; }
+  else if (b.dataset.t) W.t = b.dataset.t;
+  else if (b.id === "back") { W.step--; }
+  else if (b.id === "next") {
+    if (W.step === 1 && !W.m) return;
+    if (W.step < 3) W.step++;
+    else {
+      const n = $("#bn").value.trim(), p = $("#bp").value.replace(/\D/g,"");
+      if (!n) { $("#bn").focus(); $("#bn").style.borderColor = "#e5484d"; return; }
+      if (p.length < 12) { $("#bp").focus(); $("#bp").style.borderColor = "#e5484d"; return; }
+      let master = W.m;
+      if (master === "any") master = S.masters.filter(m => !m.services || m.services.includes(W.s)).find(m => free(m.id, W.d, svc(W.s).min).includes(W.t))?.id;
+      const bk = {id: uid(), svc: W.s, master, date: W.d, time: W.t, name: n, phone: $("#bp").value, comment: $("#bc").value, status: "new", source: "site", created: Date.now()};
+      S.bookings.push(bk); S.mine.push(bk.id); save();
+      Object.assign(W, {step: 4, done: bk.id, s: null, m: null, d: null, t: null});
+    }
+  } else return;
+  render(); scrollTo({top: 0, behavior: "smooth"});
+}
+function my() {
+  const list = S.mine.map(id => S.bookings.find(b => b.id === id)).filter(Boolean).reverse();
+  return `<section class="sec fade"><div class="wrap" style="max-width:760px"><div class="sh"><h2 class="fd">Мои записи</h2><a class="btn btn-a btn-s" href="#/book">+ Новая запись</a></div>
+   ${list.length ? list.map(b => `<div class="card" style="padding:20px 22px;margin-bottom:12px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap">
+     <div><b>${esc(svc(b.svc).name)}</b><div class="mut" style="font-size:14px">${human(b.date)}, ${b.time} · ${esc(mst(b.master).name)}</div></div>
+     <div style="display:flex;gap:10px;align-items:center"><span class="st st-${b.status}">${STATUS[b.status]}</span>${b.status === "new" || b.status === "confirmed" ? `<button class="btn btn-o btn-s" data-cancel="${b.id}">Отменить</button>` : ""}</div></div>`).join("")
+   : `<div class="card empty">Пока записей нет. <a href="#/book" style="color:var(--accent)">Записаться →</a></div>`}</div></section>`;
+}
+
+// ---------- admin ----------
+const A = {day: iso(today()), q: "", f: "all"};
+function admin(sub, params) {
+  const newN = S.bookings.filter(b => b.status === "new").length;
+  const L = [["journal","Журнал"],["bookings","Записи",newN],["clients","Клиенты"],["services","Услуги"],["masters","Врачи"],["stats","Статистика"],["settings","Настройки"]];
+  let body = ({journal, bookings, clients, aservices, amasters, stats, settings}[sub === "services" ? "aservices" : sub === "masters" ? "amasters" : sub] || journal)(params);
+  return `<div class="demo">Демо-админка «${esc(B.name)}» · все изменения сохраняются в этом браузере · <a href="#/">← на сайт</a></div>
+  <div class="adm"><aside class="side"><a class="brand sb-h" href="#/" style="padding:6px 10px 18px"><span class="mark">${esc(B.initials)}</span>${esc(B.short)}</a>
+   ${L.map(([k,t,n])=>`<a href="#/admin/${k}" class="${sub===k?"on":""}">${t}${n?`<span class="n">${n}</span>`:""}</a>`).join("")}
+   <div class="sb-h" style="margin-top:auto;font-size:12px;color:var(--muted);padding:10px">В полной версии новые записи сразу приходят администратору в Telegram</div></aside>
+   <main class="amain fade">${body}</main></div>`;
+}
+function dayNav() {
+  const d = new Date(A.day + "T00:00");
+  return `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="chip" data-day="-1">←</button><button class="chip ${A.day===iso(today())?"on":""}" data-day="0">Сегодня</button><button class="chip" data-day="1">→</button><b style="margin-left:6px">${human(A.day)}</b></div>`;
+}
+function journal() {
+  const open = toMin(S.settings.open), close = toMin(S.settings.close), rows = (close - open) / 30;
+  const day = live().filter(b => b.date === A.day);
+  const rev = day.reduce((a,b) => a + +svc(b.svc).price, 0);
+  const cols = S.masters.length;
+  let grid = `<div class="hd" style="grid-column:1"></div>` + S.masters.map((m,i) => `<div class="hd" style="grid-column:${i+2}"><img src="${esc(m.photo)}" alt="">${esc(m.name)}</div>`).join("");
+  for (let r = 0; r < rows; r++) {
+    grid += `<div class="tm" style="grid-column:1;grid-row:${r+2}">${r % 2 === 0 ? toT(open + r*30) : ""}</div>`;
+    S.masters.forEach((m,i) => grid += `<div class="cell" style="grid-column:${i+2};grid-row:${r+2}" data-new="${m.id}|${toT(open + r*30)}"></div>`);
+  }
+  return `<div class="atop"><h2 class="fd">Журнал записи</h2>${dayNav()}</div>
+   <div class="kpis"><div class="card kpi"><small>Записей</small><b>${day.length}</b></div><div class="card kpi"><small>Выручка дня</small><b>${fmt(rev)}</b></div>
+    <div class="card kpi"><small>Новых с сайта</small><b>${day.filter(b=>b.status==="new").length}</b></div><div class="card kpi"><small>Загрузка</small><b>${Math.round(day.reduce((a,b)=>a+svc(b.svc).min,0) / ((close-open) * cols) * 100)}%</b></div></div>
+   <p class="mut" style="font-size:14px;margin-bottom:12px">Нажмите на пустую ячейку, чтобы записать клиента по телефону, или на запись, чтобы изменить её статус.</p>
+   <div class="grid-cal"><div class="cal" id="cal" style="grid-template-columns:64px repeat(${cols},minmax(150px,1fr));grid-template-rows:52px repeat(${rows},44px)">${grid}</div></div>`;
+}
+function placeEvents() {
+  const cal = $("#cal"); if (!cal) return;
+  const open = toMin(S.settings.open);
+  live().filter(b => b.date === A.day).forEach(b => {
+    const i = S.masters.findIndex(m => m.id === b.master); if (i < 0) return;
+    const head = cal.children[i + 1], top = 52 + (toMin(b.time) - open) / 30 * 44, h = svc(b.svc).min / 30 * 44 - 4;
+    const el = document.createElement("div"); el.className = "ev s-" + b.status; el.dataset.open = b.id;
+    el.style.cssText = `left:${head.offsetLeft + 4}px;width:${head.offsetWidth - 8}px;top:${top + 2}px;height:${h}px`;
+    el.innerHTML = `<b>${b.time} ${esc(b.name)}</b>${esc(svc(b.svc).name)}`;
+    cal.appendChild(el);
+  });
+}
+function bookings() {
+  let list = [...S.bookings].sort((a,b) => (b.date + pad(toMin(b.time))).localeCompare(a.date + pad(toMin(a.time))));
+  if (A.f !== "all") list = list.filter(b => b.status === A.f);
+  if (A.q) list = list.filter(b => (b.name + b.phone).toLowerCase().includes(A.q.toLowerCase()));
+  return `<div class="atop"><h2 class="fd">Записи</h2><button class="btn btn-a btn-s" data-new="${S.masters[0]?.id}|${S.settings.open}">+ Записать клиента</button></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${[["all","Все"],["new","Новые"],["confirmed","Подтверждённые"],["done","Пришли"],["cancelled","Отменённые"]].map(([k,t])=>`<button class="chip ${A.f===k?"on":""}" data-f="${k}">${t}</button>`).join("")}
+   <input id="q" placeholder="Поиск по имени или телефону" value="${esc(A.q)}" style="max-width:280px;height:34px;padding:0 14px;border-radius:999px"></div>
+   <div class="tw"><table class="tbl"><tr><th>Дата</th><th>Клиент</th><th>Услуга</th><th>Врач</th><th>Сумма</th><th>Статус</th></tr>
+   ${list.slice(0,80).map(b=>`<tr data-open="${b.id}" style="cursor:pointer"><td>${human(b.date)}<br><span class="mut">${b.time}</span></td><td>${esc(b.name)}<br><span class="mut">${esc(b.phone)}</span></td><td>${esc(svc(b.svc).name)}</td><td>${esc(mst(b.master).name)}</td><td>${fmt(svc(b.svc).price)}</td><td><span class="st st-${b.status}">${STATUS[b.status]}</span>${b.source==="site"?' <span class="mut" style="font-size:12px">сайт</span>':""}</td></tr>`).join("") || `<tr><td colspan="6" class="empty">Ничего не найдено</td></tr>`}</table></div>`;
+}
+function clients() {
+  const by = {};
+  S.bookings.forEach(b => { const k = b.phone.replace(/\D/g,""); const c = by[k] ||= {name: b.name, phone: b.phone, n: 0, sum: 0, last: ""};
+    if (b.status === "done") { c.n++; c.sum += +svc(b.svc).price; } if (b.date > c.last) c.last = b.date; });
+  const list = Object.values(by).sort((a,b) => b.sum - a.sum);
+  return `<div class="atop"><h2 class="fd">Клиенты</h2><span class="mut">${list.length} в базе</span></div>
+   <div class="tw"><table class="tbl"><tr><th>Клиент</th><th>Телефон</th><th>Визитов</th><th>Потратил</th><th>Последняя запись</th></tr>
+   ${list.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.phone)}</td><td>${c.n}</td><td>${fmt(c.sum)}</td><td>${human(c.last)}</td></tr>`).join("")}</table></div>`;
+}
+function aservices() {
+  return `<div class="atop"><h2 class="fd">Услуги и цены</h2><button class="btn btn-a btn-s" data-edit-s="new">+ Добавить услугу</button></div>
+   <div class="tw"><table class="tbl"><tr><th>Услуга</th><th>Категория</th><th>Длительность</th><th>Цена</th><th></th></tr>
+   ${S.services.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.cat)}</td><td>${s.min} мин</td><td>${fmt(s.price)}</td><td style="text-align:right"><button class="btn btn-o btn-s" data-edit-s="${s.id}">Изменить</button></td></tr>`).join("")}</table></div>
+   <p class="mut" style="font-size:14px;margin-top:12px">Изменения сразу видны на сайте в разделе «Услуги и цены» и в онлайн-записи.</p>`;
+}
+function amasters() {
+  return `<div class="atop"><h2 class="fd">Врачи</h2><button class="btn btn-a btn-s" data-edit-m="new">+ Добавить врача</button></div>
+   <div class="ms">${S.masters.map(m=>{ const n = live().filter(b=>b.master===m.id && b.date===iso(today())).length;
+     return `<div class="m"><div class="ph"><img src="${esc(m.photo)}" alt=""></div><div class="b"><h4>${esc(m.name)}</h4><small>${esc(m.role)}</small><div class="mut" style="font-size:13px;margin:8px 0 12px">Сегодня записей: ${n}</div><button class="btn btn-o btn-s" data-edit-m="${m.id}">Изменить</button></div></div>`; }).join("")}</div>`;
+}
+function stats() {
+  const t = today(), done = S.bookings.filter(b => b.status === "done" || b.status === "confirmed" || b.status === "new");
+  const days = [...Array(7)].map((_,i) => iso(addDays(t, i - 6)));
+  const perDay = days.map(d => done.filter(b => b.date === d).reduce((a,b) => a + +svc(b.svc).price, 0));
+  const max = Math.max(...perDay, 1), week = perDay.reduce((a,b)=>a+b,0);
+  const bySvc = {}; done.forEach(b => bySvc[b.svc] = (bySvc[b.svc]||0) + 1);
+  const top = Object.entries(bySvc).sort((a,b)=>b[1]-a[1]).slice(0,6), tmax = Math.max(...top.map(x=>x[1]), 1);
+  const site = S.bookings.filter(b => b.source === "site").length;
+  return `<div class="atop"><h2 class="fd">Статистика</h2><span class="mut">последние 7 дней</span></div>
+   <div class="kpis"><div class="card kpi"><small>Выручка за неделю</small><b>${fmt(week)}</b></div><div class="card kpi"><small>Средний чек</small><b>${fmt(Math.round(week / Math.max(1, done.filter(b=>days.includes(b.date)).length) / 1000) * 1000)}</b></div>
+    <div class="card kpi"><small>Записей с сайта</small><b>${Math.round(site / Math.max(1,S.bookings.length) * 100)}%</b></div><div class="card kpi"><small>Отмены</small><b>${S.bookings.filter(b=>b.status==="cancelled").length}</b></div></div>
+   <div class="card" style="padding:22px;margin-bottom:16px"><b>Выручка по дням</b><div class="week">${perDay.map((v,i)=>`<div><span>${Math.round(v/1000)}k</span><i style="height:${Math.max(4, v/max*130)}px;animation-delay:${i*.06}s"></i><span>${WD[new Date(days[i]+"T00:00").getDay()]}</span></div>`).join("")}</div></div>
+   <div class="card" style="padding:22px"><b>Популярные услуги</b><div class="bars" style="margin-top:16px">${top.map(([id,n],i)=>`<div class="bar"><span>${esc(svc(id).name)}</span><i style="width:${n/tmax*100}%;animation-delay:${i*.08}s"></i><span class="mut">${n} записей</span></div>`).join("")}</div></div>`;
+}
+function settings() {
+  return `<div class="atop"><h2 class="fd">Настройки</h2></div><div class="card" style="padding:24px;max-width:620px"><div class="fgrid">
+   <label class="f full">Название<input id="st-name" value="${esc(S.settings.name)}"></label>
+   <label class="f">Открытие<input id="st-open" type="time" step="1800" value="${esc(S.settings.open.padStart(5,"0"))}"></label>
+   <label class="f">Закрытие<input id="st-close" type="time" step="1800" value="${esc(S.settings.close.padStart(5,"0"))}"></label>
+   <label class="f">Телефон<input id="st-phone" value="${esc(S.settings.phone)}"></label>
+   <label class="f">Адрес<input id="st-addr" value="${esc(S.settings.address)}"></label></div>
+   <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn btn-a" id="st-save">Сохранить</button><button class="btn btn-o" id="st-reset">Сбросить демо</button></div>
+   <p class="mut" style="font-size:14px;margin-top:16px">В полной версии: уведомления в Telegram, напоминания клиентам за 2 часа, оплата Click / Payme, вход по паролю для администраторов.</p></div>`;
+}
+function modal(html) { closeModal(); const el = document.createElement("div"); el.className = "modal"; el.id = "modal"; el.innerHTML = `<div class="card fade">${html}</div>`; el.onclick = e => { if (e.target === el) closeModal(); }; document.body.appendChild(el); return el; }
+function closeModal() { $("#modal")?.remove(); }
+function openBooking(id) {
+  const b = S.bookings.find(x => x.id === id); if (!b) return;
+  if (b.status === "new") { b.seen = 1; }
+  const m = modal(`<h3 class="fd">${esc(b.name)}</h3><div style="display:grid;gap:10px;margin-bottom:18px">
+    <div class="li"><span>Телефон</span><b><a href="tel:${esc(b.phone.replace(/[^\d+]/g,""))}">${esc(b.phone)}</a></b></div><div class="li"><span>Услуга</span><b>${esc(svc(b.svc).name)}</b></div>
+    <div class="li"><span>Врач</span><b>${esc(mst(b.master).name)}</b></div><div class="li"><span>Когда</span><b>${human(b.date)}, ${b.time}</b></div>
+    <div class="li"><span>Сумма</span><b>${fmt(svc(b.svc).price)}</b></div>${b.comment ? `<div class="li"><span>Комментарий</span><b>${esc(b.comment)}</b></div>` : ""}
+    <div class="li"><span>Источник</span><b>${b.source === "site" ? "онлайн-запись с сайта" : "записан администратором"}</b></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${["confirmed","done","cancelled"].map(s=>`<button class="btn ${b.status===s?"btn-a":"btn-o"} btn-s" data-st="${s}">${STATUS[s]}</button>`).join("")}<button class="btn btn-o btn-s" data-del="1" style="margin-left:auto">Удалить</button></div>`);
+  m.onclick = e => { if (e.target === m) return closeModal(); const t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.st) { b.status = t.dataset.st; toast("Статус: " + STATUS[b.status]); }
+    if (t.dataset.del) { S.bookings = S.bookings.filter(x => x.id !== b.id); toast("Запись удалена"); }
+    save(); closeModal(); render(); };
+}
+function newBooking(masterId, time) {
+  const m = modal(`<h3 class="fd">Новая запись</h3><div class="fgrid">
+   <label class="f full">Клиент<input id="nb-n" placeholder="Имя"></label><label class="f full">Телефон<input id="nb-p" value="+998 "></label>
+   <label class="f full">Услуга<select id="nb-s">${S.services.map(s=>`<option value="${s.id}">${esc(s.name)} — ${fmt(s.price)}</option>`).join("")}</select></label>
+   <label class="f">Врач<select id="nb-m">${S.masters.map(x=>`<option value="${x.id}" ${x.id===masterId?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>
+   <label class="f">Время<input id="nb-t" type="time" step="1800" value="${time.padStart(5,"0")}"></label>
+   <label class="f full">Дата<input id="nb-d" type="date" value="${A.day}"></label></div>
+   <div style="display:flex;gap:10px;margin-top:18px"><button class="btn btn-a" id="nb-ok">Записать</button><button class="btn btn-o" id="nb-x">Отмена</button></div>`);
+  m.querySelector("#nb-x").onclick = closeModal;
+  m.querySelector("#nb-ok").onclick = () => {
+    const n = $("#nb-n").value.trim(); if (!n) return $("#nb-n").focus();
+    const t = $("#nb-t").value.replace(/^0/,""), sid = $("#nb-s").value, mid = $("#nb-m").value, d = $("#nb-d").value;
+    const clash = live().some(b => b.master === mid && b.date === d && toMin(t) < toMin(b.time) + svc(b.svc).min && toMin(t) + svc(sid).min > toMin(b.time));
+    if (clash) return toast("У врача в это время уже есть запись");
+    S.bookings.push({id: uid(), svc: sid, master: mid, date: d, time: t, name: n, phone: $("#nb-p").value, status: "confirmed", source: "admin", created: Date.now()});
+    A.day = d; save(); closeModal(); toast("Клиент записан"); render();
+  };
+}
+function editService(id) {
+  const s = id === "new" ? {id: uid(), name: "", cat: cats()[0], price: 100000, min: 60, isNew: 1} : S.services.find(x => x.id === id);
+  const m = modal(`<h3 class="fd">${s.isNew ? "Новая услуга" : "Услуга"}</h3><div class="fgrid"><label class="f full">Название<input id="es-n" value="${esc(s.name)}"></label>
+   <label class="f full">Категория<input id="es-c" value="${esc(s.cat)}" list="cats"><datalist id="cats">${cats().map(c=>`<option value="${esc(c)}">`).join("")}</datalist></label>
+   <label class="f">Цена, сум<input id="es-p" type="number" step="10000" value="${s.price}"></label><label class="f">Минут<input id="es-m" type="number" step="15" value="${s.min}"></label></div>
+   <div style="display:flex;gap:10px;margin-top:18px"><button class="btn btn-a" id="es-ok">Сохранить</button>${s.isNew ? "" : `<button class="btn btn-o" id="es-del">Удалить</button>`}</div>`);
+  m.querySelector("#es-ok").onclick = () => { const n = $("#es-n").value.trim(); if (!n) return;
+    Object.assign(s, {name: n, cat: $("#es-c").value.trim() || "Другое", price: +$("#es-p").value || 0, min: Math.max(15, +$("#es-m").value || 60)});
+    if (s.isNew) { delete s.isNew; S.services.push(s); } save(); closeModal(); toast("Сохранено — уже на сайте"); render(); };
+  const del = m.querySelector("#es-del"); if (del) del.onclick = () => { S.services = S.services.filter(x => x.id !== s.id); save(); closeModal(); render(); };
+}
+function editMaster(id) {
+  const x = id === "new" ? {id: uid(), name: "", role: "Врач", photo: S.masters[0]?.photo || "", isNew: 1} : S.masters.find(m => m.id === id);
+  const pics = [...new Set(D.masters.map(m => m.photo))];
+  const m = modal(`<h3 class="fd">${x.isNew ? "Новый врач" : "Врач"}</h3><div class="fgrid"><label class="f full">Имя<input id="em-n" value="${esc(x.name)}"></label>
+   <label class="f full">Должность<input id="em-r" value="${esc(x.role)}"></label></div>
+   <div class="mut" style="font-size:13px;margin:14px 0 8px">Фото</div><div style="display:flex;gap:8px;flex-wrap:wrap">${pics.map(p=>`<button data-pic="${esc(p)}" style="padding:0;border:2px solid ${p===x.photo?"var(--accent)":"transparent"};border-radius:14px;overflow:hidden;width:64px;height:64px;background:none"><img src="${esc(p)}" style="width:100%;height:100%;object-fit:cover"></button>`).join("")}</div>
+   <div style="display:flex;gap:10px;margin-top:18px"><button class="btn btn-a" id="em-ok">Сохранить</button>${x.isNew ? "" : `<button class="btn btn-o" id="em-del">Удалить</button>`}</div>`);
+  m.addEventListener("click", e => { const p = e.target.closest("[data-pic]"); if (p) { x.photo = p.dataset.pic; m.querySelectorAll("[data-pic]").forEach(b => b.style.borderColor = b === p ? "var(--accent)" : "transparent"); } });
+  m.querySelector("#em-ok").onclick = () => { const n = $("#em-n").value.trim(); if (!n) return; x.name = n; x.role = $("#em-r").value.trim();
+    if (x.isNew) { delete x.isNew; S.masters.push(x); } save(); closeModal(); toast("Сохранено"); render(); };
+  const del = m.querySelector("#em-del"); if (del) del.onclick = () => { if (S.masters.length < 2) return toast("Нужен хотя бы один врач"); S.masters = S.masters.filter(q => q.id !== x.id); save(); closeModal(); render(); };
+}
+
+// ---------- router ----------
+function render() {
+  const [path, qs] = (location.hash.slice(1) || "/").split("?"), params = new URLSearchParams(qs || "");
+  const parts = path.split("/").filter(Boolean);
+  if (parts[0] === "admin") {
+    const sub = parts[1] || "journal";
+    app.innerHTML = admin(sub, params);
+    if (sub === "journal") requestAnimationFrame(placeEvents);
+    const fresh = S.bookings.filter(b => b.status === "new" && b.source === "site" && b.created > S.seenAdmin && S.mine.includes(b.id));
+    if (fresh.length) { toast(`🔔 Новая запись с сайта: ${fresh[fresh.length-1].name}, ${fresh[fresh.length-1].time}`); S.seenAdmin = Date.now(); save(); }
+    return;
+  }
+  const route = "#/" + (parts[0] || "");
+  const page = {"#/": home, "#/services": services, "#/masters": masters, "#/book": book, "#/my": my}[route] || home;
+  if (route !== "#/book" && W.step === 4) Object.assign(W, {step: 0});
+  app.innerHTML = nav(route) + `<div>${page(params)}</div>` + (route === "#/book" ? "" : `<footer><div class="wrap"><span>© ${new Date().getFullYear()} ${esc(B.name)} · Ташкент</span><span>Демо-сайт</span></div></footer><a class="btn btn-a fab" href="#/book">Записаться</a>`);
+}
+addEventListener("hashchange", () => { closeModal(); render(); if (!location.hash.includes("book")) scrollTo(0, 0); });
+app.addEventListener("click", e => {
+  const t = e.target.closest("[data-open],[data-new],[data-day],[data-f],[data-edit-s],[data-edit-m],[data-cancel],#st-save,#st-reset");
+  if (location.hash.startsWith("#/book") && !t) return bookClick(e);
+  if (!t) return;
+  if (t.dataset.open) return openBooking(t.dataset.open);
+  if (t.dataset.new) { const [m, tm] = t.dataset.new.split("|"); return newBooking(m, tm); }
+  if (t.dataset.day) { A.day = t.dataset.day === "0" ? iso(today()) : iso(addDays(new Date(A.day + "T00:00"), +t.dataset.day)); return render(); }
+  if (t.dataset.f) { A.f = t.dataset.f; return render(); }
+  if (t.dataset.editS) return editService(t.dataset.editS);
+  if (t.dataset.editM) return editMaster(t.dataset.editM);
+  if (t.dataset.cancel) { const b = S.bookings.find(x => x.id === t.dataset.cancel); b.status = "cancelled"; save(); toast("Запись отменена"); return render(); }
+  if (t.id === "st-save") { Object.assign(S.settings, {name: $("#st-name").value, open: $("#st-open").value.replace(/^0/,""), close: $("#st-close").value.replace(/^0/,""), phone: $("#st-phone").value, address: $("#st-addr").value}); save(); toast("Сохранено"); return render(); }
+  if (t.id === "st-reset") { localStorage.removeItem(KEY); S = seed(); save(); toast("Демо сброшено"); return render(); }
+});
+app.addEventListener("input", e => {
+  if (e.target.id === "q") { A.q = e.target.value; const pos = e.target.selectionStart; render(); const q = $("#q"); q.focus(); q.setSelectionRange(pos, pos); }
+  if (e.target.id === "bp" || e.target.id === "nb-p") { let d = e.target.value.replace(/\D/g,""); if (!d.startsWith("998")) d = "998" + d; d = d.slice(0,12);
+    e.target.value = "+" + [d.slice(0,3), d.slice(3,5), d.slice(5,8), d.slice(8,10), d.slice(10,12)].filter(Boolean).join(" "); }
+});
+addEventListener("resize", () => { if (location.hash.startsWith("#/admin") && $("#cal")) { document.querySelectorAll(".ev").forEach(e => e.remove()); placeEvents(); } });
+document.title = `${B.name} — онлайн-запись`;
+render();
+})();
+</script>
+</body>
+</html>
